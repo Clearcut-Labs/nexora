@@ -1,27 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="440" viewBox="0 0 1440 440" role="img" aria-labelledby="title desc">
-<title id="title">NEXORA — Intelligence that builds itself</title>
-<desc id="desc">NEXORA research project banner in Clearcut Labs deep ink and mint brand colors, with a connected capability diagram.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="460" viewBox="0 0 1440 460" role="img" aria-labelledby="title desc">
+<title id="title">NEXORA | Intelligence that builds itself</title>
+<desc id="desc">NEXORA research banner. The original NEXORA connected-path mark sits within the Clearcut Labs deep ink and mint visual system.</desc>
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071219"/><stop offset="1" stop-color="#102A31"/></linearGradient>
   <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9BFFE5"/><stop offset="1" stop-color="#24CFAE"/></linearGradient>
   <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#86BDB2" stroke-opacity=".09"/></pattern>
-  <radialGradient id="glow"><stop stop-color="#54EBCB" stop-opacity=".16"/><stop offset="1" stop-color="#54EBCB" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glow"><stop stop-color="#54EBCB" stop-opacity=".18"/><stop offset="1" stop-color="#54EBCB" stop-opacity="0"/></radialGradient>
 </defs>
-<rect width="1440" height="440" rx="22" fill="url(#bg)"/>
-<rect width="1440" height="440" rx="22" fill="url(#grid)"/>
-<circle cx="1130" cy="210" r="320" fill="url(#glow)"/>
-<g stroke="url(#mint)" stroke-width="3" fill="none" opacity=".8">
-<path d="M900 208L1032 100L1170 190L1310 100M900 208L1040 325L1180 250L1310 100M1032 100L1040 325M1170 190L1180 250L1360 300"/>
-<path d="M1032 100L1170 190L1180 250" stroke-dasharray="7 10" opacity=".5"/>
-</g>
-<g fill="#0B1E26" stroke="url(#mint)" stroke-width="3">
-<circle cx="900" cy="208" r="15"/><circle cx="1032" cy="100" r="19"/><circle cx="1170" cy="190" r="23"/><circle cx="1310" cy="100" r="14"/><circle cx="1040" cy="325" r="18"/><circle cx="1180" cy="250" r="15"/><circle cx="1360" cy="300" r="12"/>
+<rect width="1440" height="460" rx="24" fill="url(#bg)"/>
+<rect width="1440" height="460" rx="24" fill="url(#grid)"/>
+<circle cx="1110" cy="225" r="330" fill="url(#glow)"/>
+<g transform="translate(88 96) scale(.72)">
+  <rect width="240" height="240" rx="48" fill="#071219" stroke="#28675D" stroke-width="3"/>
+  <path d="M54 176V64L186 176V64" fill="none" stroke="url(#mint)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M54 64L120 120L186 64" fill="none" stroke="#54EBCB" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+  <g fill="#071219" stroke="url(#mint)" stroke-width="5"><circle cx="54" cy="64" r="12"/><circle cx="54" cy="176" r="12"/><circle cx="186" cy="64" r="12"/><circle cx="186" cy="176" r="12"/><circle cx="120" cy="120" r="13"/></g>
 </g>
 <g font-family="Inter,Segoe UI,Arial,sans-serif">
-<text x="92" y="132" font-size="20" font-weight="700" letter-spacing="4" fill="#72E8CE">CLEARCUT LABS  /  RESEARCH</text>
-<text x="88" y="242" font-size="100" font-weight="800" letter-spacing="2" fill="#F4FBF8">NEXORA</text>
-<text x="94" y="300" font-size="29" font-weight="550" letter-spacing="1.2" fill="#D1E3DE">INTELLIGENCE THAT BUILDS ITSELF.</text>
-<text x="96" y="354" font-size="17" letter-spacing="2.3" fill="#92AAA5">CAPABILITY-CONSTRUCTIVE INTELLIGENCE · THEORY / 01</text>
+  <text x="300" y="124" font-size="18" font-weight="700" letter-spacing="4" fill="#72E8CE">CLEARCUT LABS  /  RESEARCH</text>
+  <text x="294" y="238" font-size="104" font-weight="800" letter-spacing="1" fill="#F4FBF8">NEXORA</text>
+  <text x="300" y="294" font-size="27" font-weight="550" letter-spacing="1" fill="#D1E3DE">INTELLIGENCE THAT BUILDS ITSELF.</text>
+  <text x="302" y="348" font-size="16" letter-spacing="2.1" fill="#92AAA5">CAPABILITY-CONSTRUCTIVE INTELLIGENCE  ·  THEORY / 01</text>
+  <text x="302" y="390" font-size="14" letter-spacing="1.2" fill="#72E8CE">A RESEARCH DIRECTION. NOT A CLAIM OF PROVEN PERFORMANCE.</text>
 </g>
-<path d="M95 386H510" stroke="url(#mint)" stroke-width="3" stroke-linecap="round"/>
+<g stroke="url(#mint)" stroke-width="2.5" fill="none" opacity=".78">
+  <path d="M940 210L1052 112L1174 192L1300 106M940 210L1056 330L1182 258L1300 106M1052 112L1056 330M1174 192L1182 258L1360 320"/>
+  <path d="M940 210L1052 112L1174 192L1182 258" stroke-dasharray="5 12"><animate attributeName="stroke-dashoffset" values="0;-68" dur="8s" repeatCount="indefinite"/></path>
+</g>
+<g fill="#0B1E26" stroke="url(#mint)" stroke-width="3">
+  <circle cx="940" cy="210" r="13"/><circle cx="1052" cy="112" r="17"/><circle cx="1174" cy="192" r="21"/><circle cx="1300" cy="106" r="13"/><circle cx="1056" cy="330" r="16"/><circle cx="1182" cy="258" r="14"/><circle cx="1360" cy="320" r="11"/>
+</g>
+<circle cx="1174" cy="192" r="31" fill="none" stroke="#54EBCB" stroke-opacity=".45"><animate attributeName="r" values="25;36;25" dur="4.5s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".5;.08;.5" dur="4.5s" repeatCount="indefinite"/></circle>
+<path d="M300 414H710" stroke="url(#mint)" stroke-width="3" stroke-linecap="round"/>
 </svg>
