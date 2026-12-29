@@ -1,86 +1,74 @@
-# CCI-L: Local-Native Intelligence Architecture
+# CCI-L: Local-Native Architecture
 
-## Objective
+**Status:** Proposed design. This document describes a possible architecture, not a working implementation.
 
-CCI-L is the local-native extension of Capability-Constructive Intelligence. Its defining requirement is that the system's core training, inference, learning, memory, verification, and architectural improvement execute on the user's computer.
+## 1. Goal
 
-No cloud inference or remote training service is required for core operation.
+CCI-L is the local-first version of Capability-Constructive Intelligence. Its goal is to keep the main reasoning process, capability library, learning, verification, and updates on the user's own computer.
 
-## 1. Local system components
+The design does not require cloud inference or remote training for its core operation. Any optional network access should be visible and controlled by the user.
 
-### Foundational substrate
-A small initial set of primitives, domain knowledge, language capabilities, and learning mechanisms. The initialization package and its provenance must be documented. A system cannot acquire broad language and world knowledge from nothing.
+## 2. Possible system parts
 
-### Language and objective interface
-Converts user input into structured objectives, constraints, references, and uncertainty. This component may use a compact local language model or another local language-processing mechanism. Using a small model as an interface does not require making it the central intelligence architecture.
+| Part | Responsibility |
+| --- | --- |
+| Task interface | Turns a user request into a structured task and constraints |
+| Strategy selector | Chooses a way to approach the task |
+| Capability library | Stores reusable methods, versions, tests, and limits |
+| Capability builder | Proposes new methods by combining operations or learning from examples |
+| Verification system | Checks candidates on tests, held-out tasks, and formal properties where possible |
+| Library manager | Tracks dependencies, updates, and rollback |
+| Local storage | Keeps task history and learned capabilities on the device |
 
-### Reasoning and strategy engine
-Chooses among deduction, induction, abduction, constraint solving, decomposition, search, and capability composition where appropriate. Strategy selection should account for expected quality and resource limits.
+A small language model could be used as an optional local interface. It would not have to be the main reasoning engine.
 
-### Capability engine
-Stores, composes, proposes, and evaluates reusable capabilities. Each capability includes a declared scope and evidence.
+## 3. Local learning process
 
-### Learning engine
-Processes local experiences, proposes capability updates, and performs incremental learning. Training data and updates remain on-device by default.
+1. Receive a task or a new example.
+2. Describe the task and its constraints.
+3. Search the existing capability library.
+4. Select a strategy.
+5. Reuse, combine, or create a candidate method.
+6. Test the candidate in an isolated environment.
+7. Check whether it causes regressions.
+8. Save an accepted method with its evidence and version history.
+9. Keep failed candidates separate from the trusted library.
 
-### Verification engine
-Runs formal checks where possible, unit and property-based tests, counterexample search, held-out evaluation, and regression suites.
+## 4. Initial knowledge
 
-### Compression and knowledge store
-Stores capability definitions, dependencies, provenance, evidence, and domain knowledge. Deduplication and abstraction are performed only when behavior is preserved.
+A local system still needs a starting foundation. This may include primitive operations, a way to represent tasks and rules, example data, and language or domain knowledge.
 
-### Architecture manager
-Runs candidate updates in an isolated environment, compares results with the active version, and accepts or rolls back changes. It cannot bypass verification policy.
+The system cannot learn broad language and world knowledge from nothing. The amount and type of initial training required are research questions.
 
-## 2. Local learning lifecycle
+## 5. Resource targets
 
-1. Receive an objective or new local experience.
-2. Normalize the objective and identify constraints.
-3. Select a reasoning strategy under the current resource budget.
-4. Solve using existing capabilities where possible.
-5. If needed, generate candidate capabilities or compositions.
-6. Verify candidate behavior and test generalization.
-7. Compress repeated structures where beneficial.
-8. Evaluate proposed updates against regression tests.
-9. Commit an accepted, versioned update to local storage.
-10. Record provenance and evaluation results.
+An installation size of around 8 GB has been discussed as a possible target. It is not a measured result.
 
-The user should be able to inspect, export, pause, reset, and delete learned data.
+The following measures should be kept separate:
 
-## 3. Locality and privacy
+- Installation size.
+- Size of the saved capability library.
+- Peak RAM during use.
+- Peak RAM during learning.
+- CPU and GPU usage.
+- Time required to construct and test a capability.
+- Response latency.
+- Energy use where it can be measured.
+- Accuracy and transfer to new tasks.
 
-Core operation must not depend on a network connection. Network access, if later introduced for optional information retrieval or package updates, must be explicit, narrowly scoped, and visible. Private prompts, files, learned data, and capability stores must not be uploaded without informed user action.
+The system should not trade away correctness just to meet a file-size target.
 
-A local system should also document telemetry behavior, update checks, crash reporting, and any third-party dependencies.
+## 6. Privacy and control
 
-## 4. Resource model
+- Private prompts and files should stay local by default.
+- Optional network access should be clear and user-controlled.
+- Users should be able to inspect, export, pause, and delete stored information.
+- Updates should be versioned and reversible.
+- Executable capabilities should have limited permissions.
+- External or destructive actions should require approval.
 
-The initial target is an installation footprint no larger than 8 GB. This is a design target, not a measured result.
+## 7. First prototype
 
-Track these independently:
-- installation size on disk;
-- persistent capability and knowledge storage;
-- peak RAM during inference;
-- peak RAM during training;
-- CPU/GPU/NPU utilization;
-- energy use where measurable;
-- latency and throughput;
-- accuracy and generalization.
+The first prototype should use a small family of tasks where correctness can be checked. It should show that the system can create one reusable capability, test it on held-out examples, combine it with another capability, and keep it after restarting.
 
-The system should support bounded training schedules and resource-aware operation. It must not silently trade away correctness to satisfy a storage target.
-
-## 5. Safety and integrity
-
-- Candidate self-modifications run in isolation.
-- Updates are versioned and reversible.
-- The active system cannot remove its own verification requirements.
-- Capability permissions are explicit.
-- Executable capabilities run with least privilege.
-- User data access is permissioned and auditable.
-- Destructive or external actions require appropriate user authorization.
-
-## 6. Prototype boundary
-
-The first prototype should be narrow rather than pretending to be a general assistant. A suitable demonstration domain is a constrained family of symbolic or mathematical tasks where correctness can be checked.
-
-The prototype should demonstrate local training, discovery of a reusable capability, transfer to held-out variations, regression testing, persistence across restarts, and measured resource use.
+Only after that works should the project expand to larger tasks.

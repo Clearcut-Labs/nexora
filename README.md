@@ -1,21 +1,17 @@
-<!-- NEXORA | Clearcut Labs -->
+<!-- NEXORA · Clearcut Labs -->
 <p align="center">
-  <img src="assets/nexora-banner.svg" alt="NEXORA — Intelligence that builds itself" width="100%">
+  <img src="https://raw.githubusercontent.com/Clearcut-Labs/.github/main/profile/assets/clearcut-avatar.svg" alt="Official Clearcut Labs mark" width="74">
+  <br><sub>CLEARCUT LABS · RESEARCH PROJECT</sub>
 </p>
-
+<p align="center"><img src="assets/nexora-banner.svg" alt="NEXORA · Intelligence that builds itself" width="100%"></p>
 <p align="center">
-  <img src="https://img.shields.io/badge/STATUS-THEORY%20%26%20RESEARCH-17B8A6?style=for-the-badge" alt="Theory and research">
-  <img src="https://img.shields.io/badge/FOCUS-LOCAL--NATIVE-5C9DFF?style=for-the-badge" alt="Local native">
-  <img src="https://img.shields.io/badge/ORGANIZATION-CLEARCUT%20LABS-25243A?style=for-the-badge" alt="Clearcut Labs">
+  <img src="https://img.shields.io/badge/STATUS-THEORY%20%26%20RESEARCH-54EBCB?style=for-the-badge&labelColor=071219" alt="Theory and research">
+  <img src="https://img.shields.io/badge/FOCUS-LOCAL--NATIVE-9BFFE5?style=for-the-badge&labelColor=071219" alt="Local-native">
+  <img src="https://img.shields.io/badge/STUDIO-CLEARCUT%20LABS-92AAA5?style=for-the-badge&labelColor=071219" alt="Clearcut Labs">
 </p>
-
+<p align="center"><strong>A research project about an AI that could learn by building and reusing ways to solve problems.</strong><br>A theory to explore and test, not a finished AI system.</p>
 <p align="center">
-  <strong>A research theory for AI that develops reusable ways to reason.</strong><br>
-  A hypothesis to investigate, formalize, and test. Not a claim that a new AI has already been built.
-</p>
-
-<p align="center">
-  <a href="HANDBOOK.md">Beginner's handbook</a> ·
+  <a href="HANDBOOK/README.md">Read the handbook</a> ·
   <a href="THEORY/core-theory.md">Core theory</a> ·
   <a href="REFERENCES.md">Research references</a> ·
   <a href="ROADMAP.md">Roadmap</a>
@@ -25,139 +21,100 @@
 
 ## What is NEXORA?
 
-NEXORA is an early-stage AI research project maintained under **Clearcut Labs**. It explores a proposed approach called **Capability-Constructive Intelligence (CCI)**.
+NEXORA is an artificial intelligence research project maintained under **[Clearcut Labs](https://github.com/Clearcut-Labs)**. It explores an idea called **Capability-Constructive Intelligence (CCI)**.
 
-Most AI systems learn patterns from data and encode what they learn in model parameters. NEXORA asks a different question: could an AI system also learn by **constructing reusable reasoning procedures**, checking whether those procedures work, and combining successful ones to solve harder problems?
+The main question behind the project is:
 
-Think of the difference between memorizing one answer and learning a method that works across many related problems. CCI investigates whether reusable, testable methods can become a central unit of learning in an AI architecture.
+> Could an AI become better at solving problems by learning how to build, check, and reuse its own problem-solving methods?
 
-This idea overlaps with established research in program synthesis, symbolic AI, inductive logic programming, meta-learning, continual learning, and formal verification. Whether CCI offers a genuinely distinct contribution remains to be demonstrated.
+Many AI systems learn patterns from large amounts of data. NEXORA looks at another part of learning: instead of only learning an answer, could a system learn a method that works for a whole group of problems?
 
-## The idea at a glance
+For example, there is a difference between remembering the answer to one math problem and learning a method that can solve many similar problems. CCI explores whether an AI could build a library of methods like that, test them, and use them again later.
 
-A CCI-style system would:
+This is a research idea. It has not been proven to work, and it is not being presented as a replacement for today's AI systems.
 
-1. **Understand** the task and define what a correct result means.
-2. **Select** a strategy based on the task and available resources.
-3. **Construct** a candidate procedure when existing methods are insufficient.
-4. **Verify** it using held-out examples, counterexamples, and formal checks where possible.
-5. **Compress** repeated structure into reusable abstractions.
-6. **Reuse and improve** validated capabilities on later tasks.
+## The idea in six steps
 
-<p align="center">
-  <img src="assets/cci-cycle.svg" alt="NEXORA capability construction and verification cycle" width="100%">
-</p>
+A system based on CCI could follow a cycle like this:
 
-A candidate procedure is not trusted just because it solved one example. It must be tested beyond the example that inspired it.
+1. **Understand** the problem and what a good answer needs to do.
+2. **Choose** a way to approach it.
+3. **Build** a new method when the current ones are not enough.
+4. **Test** the method on new examples and cases where it might fail.
+5. **Organize** useful methods and look for ways to simplify them.
+6. **Reuse** methods that passed testing on future problems.
 
-## How could it work?
+<p align="center"><img src="assets/cci-cycle.svg" alt="The proposed NEXORA capability learning cycle" width="100%"></p>
 
-The proposal treats a reusable capability as a structured object, not just a saved answer. It could include its purpose, input and output requirements, preconditions, procedure, dependencies, scope, tests, known limitations, provenance, and version history.
+The important part is testing. A method should not be trusted just because it worked once. It should be checked on problems it has not already seen.
 
-The system maintains a library of these capabilities. For a new task, it searches the library and decides whether to reuse, combine, adapt, or attempt to construct a new capability.
+## How could the idea work?
 
-A simplified strategy-selection rule is:
+NEXORA treats a reusable method as a **capability**. A capability could include what it is for, what information it needs, what steps it follows, what result it should produce, what it depends on, and which tests it has passed.
 
-`S^* = \\arg\\max_{S \\in \\mathcal{S}(T,C_t)} U(S \\mid T,C_t,B_t)`
+The system would keep these capabilities in a library. When it gets a new problem, it could reuse a method it already has, combine a few methods, adjust an existing method, or try to build a new one.
 
-Here, `T` is the task, `C_t` is the current system state, `B_t` is the resource budget, and `U` estimates task performance, generalization, reuse value, verification confidence, and cost. These estimates must be calibrated against observed results. A system's own confidence is not proof.
+A simple way to describe the idea is:
 
-A candidate capability is accepted only when its declared validation policy passes:
+\[
+\text{Problem} \rightarrow \text{Method} \rightarrow \text{Test} \rightarrow \text{Reuse}
+\]
 
-`A(c)=1` only if required correctness, held-out generalization, regression, resource, and safety checks pass.
-
-Then:
-
-`K_{t+1}=K_t \\cup \\{c:A(c)=1}`
-
-These are proposed mathematical abstractions, not a completed algorithm. The exact capability representation, search procedure, and acceptance thresholds remain open research questions. The [Core Theory](THEORY/core-theory.md) develops the model and its equations in more detail.
+This is a way to explain the idea, not a working algorithm. The exact design still needs to be worked out and tested. The [handbook](HANDBOOK/README.md) explains the idea step by step, and the [core theory](THEORY/core-theory.md) goes into the details.
 
 ## Start here
 
-| What you want to understand | Document |
+| Page | What it explains |
 | --- | --- |
-| The idea, explained for people new to AI | [Research Handbook](HANDBOOK.md) |
-| The formal proposal and equations | [Core Theory](THEORY/core-theory.md) |
-| How a local system might be designed | [Local-Native Architecture](ARCHITECTURE/local-native-intelligence.md) |
-| How the theory could be tested | [Validation Plan](RESEARCH/validation-plan.md) |
-| The established research this builds on | [References and Reading Guide](REFERENCES.md) |
-| What is planned next | [Roadmap](ROADMAP.md) |
+| [NEXORA Handbook](HANDBOOK/README.md) | A guide to the full idea, written for readers who are new to AI |
+| [Clearcut Labs and NEXORA](HANDBOOK/00-clearcut-labs-and-nexora.md) | The studio, its projects, and how NEXORA fits in |
+| [Core Theory](THEORY/core-theory.md) | The proposed model and its equations |
+| [Local-Native Architecture](ARCHITECTURE/local-native-intelligence.md) | How a local version could be organized |
+| [Research Plan](RESEARCH/validation-plan.md) | How the main ideas could be tested |
+| [References](REFERENCES.md) | Papers and research behind the project |
+| [Roadmap](ROADMAP.md) | Possible next steps |
 
-## Why Prism AI is part of the story
+## Why Prism AI is part of this project
 
-**Prism AI is a flagship product of Clearcut Labs.** It also helped organize the NEXORA research effort by helping structure ideas, research notes, references, and documentation into a coherent project.
+**[Prism AI](https://github.com/Clearcut-Labs/Prism-Ai) is the flagship product of Clearcut Labs.** It also helped organize the NEXORA research work by helping collect ideas, structure notes, organize references, and turn early thoughts into a set of research documents.
 
-The roles are distinct:
-- **Prism AI** is a Clearcut Labs product and research-organization workspace used during this project.
-- **NEXORA** is the independent research theory being developed and evaluated here.
+The two projects have different jobs:
 
-Prism AI is not being presented as the NEXORA reasoning engine, and its involvement does not validate CCI. The theory must stand on its definitions, experiments, and reproducible evidence.
+- **Prism AI** is a Clearcut Labs product and a workspace that helped organize the research.
+- **NEXORA** is the theory being explored in this repository.
 
-Explore the [Prism AI project](https://github.com/prismai-labs/Prism-Ai).
+Prism AI is not the NEXORA reasoning engine, and its involvement does not prove that CCI works. The theory still needs its own research, testing, and results.
 
-## Local-native direction
+## What NEXORA is right now
 
-The local extension is called **CCI-L**. Its design goal is to keep core reasoning, learning, capability storage, verification, and updates on the user's own computer, without requiring cloud inference or remote training.
+NEXORA is currently a theory and research project. The repository contains written research, a proposed architecture, a handbook, and a plan for testing the idea.
 
-A local system still needs an initial foundation: primitive operations, a representation language, data, and some source of language or domain knowledge. It cannot learn everything from nothing.
+It does **not** contain a working NEXORA AI, a trained model, or benchmark results. The goal is to work toward a small prototype that can test one part of the idea before making bigger claims.
 
-An installation footprint around **8 GB** is an engineering target to investigate, not a measured result. Disk size, persistent data, peak RAM, compute, latency, training time, energy use, and accuracy must be measured separately.
+The local version is called **CCI-L**. It is intended to run its main learning, reasoning, memory, and testing processes on the user's own computer. An installation goal of around **8 GB** has been discussed, but this is only a target. It has not been measured or achieved.
 
-## What NEXORA is — and is not
+## Research rules
 
-| It is | It is not |
+- Be clear about what is an idea and what has actually been built.
+- Compare the theory with existing research before claiming something is new.
+- Test methods on examples they were not built from.
+- Keep track of failures as well as successes.
+- Make system changes reviewable and reversible.
+- Do not claim that NEXORA is smarter than existing AI without fair testing.
+
+## Project information
+
+| Field | Detail |
 | --- | --- |
-| An early-stage theory and research program | A finished AI product or trained model |
-| A proposal for reusable, verifiable reasoning capabilities | A proven new form of intelligence |
-| A local-native research direction | A demonstrated 8 GB system |
-| A framework with testable hypotheses | Evidence that it beats ChatGPT or existing systems |
-
-The project labels work as **proposed**, **implemented**, **tested**, or **reproduced**. No result should be claimed before the evidence exists.
-
-## Research priorities
-
-- Define a capability representation that can be inspected, composed, tested, and versioned.
-- Choose a narrow domain where capability construction can be demonstrated.
-- Compare adaptive strategy selection with fixed strategies.
-- Test transfer to held-out tasks and unseen combinations.
-- Measure whether abstraction reduces storage without unacceptable accuracy or runtime costs.
-- Test local persistence, learning, and regression control on real hardware.
-- Compare the proposal with prior work before making novelty claims.
-
-A useful first demonstration would be a constrained system that learns a reusable procedure from examples, verifies it on held-out cases, composes it with another procedure, and measures transfer to a new task.
-
-## Repository map
-
-```text
-nexora/
-├── README.md
-├── HANDBOOK.md
-├── REFERENCES.md
-├── ROADMAP.md
-├── assets/
-│   ├── nexora-banner.svg
-│   ├── nexora-mark.svg
-│   └── cci-cycle.svg
-├── THEORY/
-│   └── core-theory.md
-├── ARCHITECTURE/
-│   └── local-native-intelligence.md
-└── RESEARCH/
-    └── validation-plan.md
-```
-
-## Research integrity
-
-NEXORA is a theory under development. It should be improved by evidence, not protected from criticism. We welcome prior-art comparisons, counterexamples, alternative explanations, and experiments that could show the proposal is wrong.
-
-## Project and attribution
-
-**Maintained under [Clearcut Labs](https://github.com/Clearcut-Labs).**  
-**Created and initiated by [Aiden Khan (AJ30 / @akahn30)](https://github.com/akahn30).**  
-**Flagship product:** [Prism AI](https://github.com/prismai-labs/Prism-Ai), which helped organize the research materials and documentation behind this project.
+| Project | NEXORA |
+| Research direction | Capability-Constructive Intelligence (CCI) |
+| Local version | CCI-L |
+| Organization | [Clearcut Labs](https://github.com/Clearcut-Labs) |
+| Project maintainer | [@akahn30](https://github.com/akahn30) |
+| Flagship product | [Prism AI](https://github.com/Clearcut-Labs/Prism-Ai) |
 
 <p align="center">
-  <img src="assets/nexora-mark.svg" alt="NEXORA mark" width="76"><br>
+  <img src="assets/nexora-mark.svg" alt="NEXORA project mark" width="64"><br>
   <strong>NEXORA</strong><br>
   <sub>Intelligence that builds itself. A theory to be tested.</sub>
 </p>

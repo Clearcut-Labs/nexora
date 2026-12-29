@@ -1,90 +1,77 @@
-# Research Validation Plan
+# NEXORA Research Validation Plan
 
-## Purpose
+**Status:** Proposed experiments. No results are claimed in this document.
 
-This document defines experiments needed to evaluate CCI-L. All claims should be treated as hypotheses until supported by reproducible results.
+## Goal
 
-## Hypotheses and tests
+The goal is to find out whether a system built around reusable capabilities offers a measurable benefit over simpler approaches.
 
-### H1 — Capability reuse
-Train or construct a capability from a subset of tasks. Test whether it improves performance on held-out tasks sharing the same underlying structure.
+The first tests should be small and easy to repeat.
 
-**Measure:** held-out accuracy, transfer gain, number of examples required, capability reuse frequency.
+## Main hypotheses
 
-### H2 — Adaptive strategy selection
-Compare a task-aware strategy selector with fixed-strategy systems using the same underlying operations and resource limits.
+### H1 — Reuse helps on related tasks
+A method created from some tasks should help solve new tasks that share the same basic structure.
 
-**Measure:** accuracy, latency, compute, failure rate, and strategy-selection overhead.
+**Measure:** accuracy on held-out tasks, how often the method is reused, and how many examples were needed.
 
-### H3 — Safe structural improvement
-Compare the active system before and after accepted capability updates across both new and previously learned tasks.
+### H2 — Choosing strategies helps
+A system that selects a strategy based on the task should do better than one that always uses the same strategy.
 
-**Measure:** improvement on target tasks, regression rate, retained performance, rollback frequency.
+**Measure:** accuracy, time, computing cost, and failure rate.
 
-### H4 — Structural compression
-Compare capability libraries before and after abstraction and deduplication.
+### H3 — Updates do not break older methods
+Adding a new capability should improve the target task without causing large losses on previous tasks.
 
-**Measure:** bytes on disk, runtime memory, execution cost, accuracy, verification complexity, and exception count.
+**Measure:** new-task performance, regression rate, and rollback rate.
 
-### H5 — Compositional generalization
-Hold out combinations of capabilities during development and evaluate whether the system can solve them by composing previously learned components.
+### H4 — Shared methods can reduce duplication
+Combining repeated parts into shared capabilities should reduce storage without making the system much slower or less accurate.
 
-**Measure:** held-out combination accuracy, search cost, and dependence on task-specific examples.
+**Measure:** disk usage, memory, execution time, verification time, and accuracy.
 
-### H6 — Local learning viability
-Run training, inference, memory updates, and verification on a device with network access disabled.
+### H5 — Methods can be combined
+A system should be able to combine capabilities to solve some tasks whose exact combinations were not present in training.
 
-**Measure:** network independence, peak RAM, CPU/GPU usage, training time, energy where measurable, and persistent storage.
+**Measure:** success on held-out combinations and search cost.
 
-## Baselines
+### H6 — The system can run locally
+The main learning, storage, reasoning, and verification steps should work without network access.
 
-Select and document relevant baselines:
-- conventional symbolic systems;
-- program synthesis systems;
-- inductive logic programming;
-- continual-learning methods;
-- neuro-symbolic systems;
-- suitable compact neural or language-model baselines.
+**Measure:** network independence, installation size, peak RAM, CPU/GPU use, latency, training time, and persistent storage.
 
-Comparisons must use equivalent tasks, data splits, and disclosed resource budgets. Where a baseline cannot be run locally, distinguish architectural comparison from direct hardware-matched comparison.
+## First experiment
 
-## Experimental controls
+1. Choose a small group of symbolic or mathematical tasks.
+2. Define a small set of primitive operations.
+3. Give the system training examples.
+4. Let it create a candidate method.
+5. Test that method on new examples and counterexamples.
+6. Combine it with another method.
+7. Test a new combination.
+8. Restart the system and check that its saved methods remain available.
+9. Compare with fixed rules and a relevant synthesis baseline.
+10. Record all failures and resource use.
 
-- Pre-register task definitions and primary metrics where practical.
-- Separate training, validation, and test sets.
-- Prevent test examples from entering the capability store.
-- Report multiple seeds where stochasticity exists.
-- Include negative and failed results.
-- Record exact hardware, software versions, and configuration.
-- Measure disk footprint and RAM separately.
-- Report accuracy alongside compression and compute.
-- Use independent evaluation where possible.
+## Fair testing rules
 
-## Initial prototype experiment
+- Keep training, validation, and final test examples separate.
+- Do not let the system access final test examples while building capabilities.
+- Use the same task definitions for each comparison.
+- Record the hardware and software versions.
+- Repeat tests when randomness is involved.
+- Report unsuccessful trials as well as successful ones.
+- Measure storage and memory separately.
+- Do not describe a test result as a proof of universal correctness.
 
-Build a small local system for a constrained task family.
+## What would count as a useful result?
 
-1. Provide a small set of primitive operations.
-2. Train or induce one reusable capability from training examples.
-3. Verify the capability against held-out examples and counterexamples.
-4. Compose it with existing capabilities to solve unseen combinations.
-5. Restart the application and confirm that the capability persists locally.
-6. Learn a second capability and run regression tests on the first.
-7. Compare storage, RAM, runtime, and accuracy with a non-compressed baseline.
-8. Repeat with multiple seeds and publish the results.
+A useful result would show that a capability learned from one group of tasks helps on new related tasks, that combining capabilities works on new combinations, and that the benefit is larger than the extra search and testing cost.
 
-## Success criteria
+The success thresholds should be written down before the experiment begins.
 
-Set quantitative thresholds before running each experiment. Do not define success after seeing results. A storage reduction is only useful if task performance, reliability, and compute costs remain acceptable.
+## What would weaken the idea?
 
-## Reporting
+The theory would need to change if reuse offers no benefit, if strategy selection does not beat fixed strategies, if the capabilities fail on new examples, or if verification and resource costs outweigh the improvements.
 
-Each result should include:
-- hypothesis and protocol;
-- hardware and software environment;
-- dataset provenance and splits;
-- baseline configuration;
-- raw measurements;
-- analysis scripts;
-- limitations and deviations;
-- reproducibility instructions.
+Negative results should be published in the research record.

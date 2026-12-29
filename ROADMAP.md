@@ -1,46 +1,51 @@
-# Roadmap
+# NEXORA Roadmap
 
-This roadmap is provisional and will change as evidence accumulates.
+This roadmap describes possible research stages. A stage should only be marked complete when the work has been done and its results are documented.
 
-## Phase 0 — Formalize the theory
-- [x] Establish the CCI and CCI-L research direction.
-- [x] Define initial architecture and hypotheses.
-- [ ] Complete a systematic literature and prior-art review.
-- [ ] Refine formal definitions and identify genuinely novel claims.
-- [ ] Specify a narrow first benchmark domain.
+## Stage 0 — Explain the idea
+- [x] Write an initial CCI theory.
+- [x] Describe a possible local-native direction.
+- [x] Create a beginner-friendly handbook.
+- [x] Build a research reference list.
+- [ ] Finish a careful review of the closest prior work.
+- [ ] Define what would count as a distinct contribution.
 
-## Phase 1 — Minimal local prototype
-- [ ] Implement a local capability representation.
-- [ ] Implement a small set of primitive reasoning operations.
-- [ ] Implement capability composition.
-- [ ] Add candidate verification and counterexample tests.
-- [ ] Persist capabilities locally.
-- [ ] Demonstrate learning across application restarts.
+## Stage 1 — Define a small capability system
+- [ ] Choose a narrow task family.
+- [ ] Define a capability record and version format.
+- [ ] Define a small set of primitive operations.
+- [ ] Define how capabilities connect.
+- [ ] Define the rules for accepting or rejecting a candidate.
 
-## Phase 2 — Learning and reuse
-- [ ] Add capability induction or bounded program synthesis.
-- [ ] Test reuse on held-out related tasks.
-- [ ] Add capability provenance and scope declarations.
-- [ ] Add regression testing and rollback.
+## Stage 2 — Build a basic prototype
+- [ ] Implement a local capability library.
+- [ ] Add a simple method builder.
+- [ ] Add tests and counterexample checks.
+- [ ] Keep candidate methods separate from trusted methods.
+- [ ] Save and reload capabilities after restart.
 
-## Phase 3 — Adaptive reasoning
-- [ ] Implement strategy selection.
-- [ ] Compare adaptive and fixed-strategy baselines.
-- [ ] Add resource-aware search and scheduling.
+## Stage 3 — Test learning and reuse
+- [ ] Test on held-out examples.
+- [ ] Test reuse on related tasks.
+- [ ] Test combining two or more capabilities.
+- [ ] Compare with fixed-rule and program-synthesis baselines.
+- [ ] Record accuracy, time, and resource use.
 
-## Phase 4 — Compression and self-improvement
-- [ ] Implement structural abstraction and deduplication.
-- [ ] Measure storage versus runtime trade-offs.
-- [ ] Add isolated candidate architecture updates.
-- [ ] Evaluate continual learning and forgetting.
+## Stage 4 — Test updates and compression
+- [ ] Add dependency tracking.
+- [ ] Add regression tests and rollback.
+- [ ] Test whether shared abstractions reduce duplication.
+- [ ] Measure storage, RAM, runtime, and verification cost.
+- [ ] Test whether learning causes forgetting.
 
-## Phase 5 — Local-native expansion
-- [ ] Add a local language interface.
-- [ ] Expand task domains based on demonstrated transfer.
-- [ ] Profile installation size, RAM, compute, and energy.
-- [ ] Evaluate against broader AI baselines.
+## Stage 5 — Test local operation
+- [ ] Run the system with network access disabled.
+- [ ] Measure installation and saved-library size.
+- [ ] Measure CPU/GPU use, RAM, latency, and energy.
+- [ ] Document the required initial knowledge and training data.
 
-## Long-term research ambition
-Investigate whether a compact, fully local intelligence system can achieve competitive or superior performance on clearly specified tasks through capability construction, adaptive reasoning, and verified self-improvement.
+## Longer-term research question
 
-No milestone should be marked complete without reproducible evidence.
+Can a compact, local system become more useful by creating and reusing verified methods, while staying reliable and within a practical resource limit?
+
+No stage should be marked complete based on a plan alone. Results need to be reproducible.

@@ -1,148 +1,100 @@
-# NEXORA Research References
+<p align="center"><img src="https://raw.githubusercontent.com/Clearcut-Labs/.github/main/profile/assets/clearcut-avatar.svg" alt="Official Clearcut Labs mark" width="56"><br><sub>CLEARCUT LABS · RESEARCH LIBRARY</sub></p>
 
-This bibliography is a starting point for understanding the research areas that overlap with Capability-Constructive Intelligence (CCI). These sources are not evidence that NEXORA itself works. They establish prior work, useful methods, and important comparisons.
+# NEXORA — Research References
 
-When citing a source in NEXORA documents, describe what it actually demonstrates. Do not imply that a paper validates the complete CCI proposal.
+This page collects research that helps explain the ideas behind Capability-Constructive Intelligence (CCI). These papers are useful background and important comparisons. They do **not** prove that NEXORA works.
 
-## 1. Program synthesis and reusable abstractions
+## 1. Program synthesis and reusable methods
 
-### 1.1 DreamCoder: Bootstrapping Inductive Program Synthesis with Wake-Sleep Library Learning
+### DreamCoder: Bootstrapping Inductive Program Synthesis with Wake-Sleep Library Learning
+**Kevin Ellis et al. (2021).** Proceedings of the 42nd ACM SIGPLAN Conference on Programming Language Design and Implementation.
 
-**Kevin Ellis, Catherine Wong, Maxwell Nye, Mathias Sablé-Meyer, Lucas Morales, Luke Hewitt, Luc Cary, Armando Solar-Lezama, and Joshua B. Tenenbaum (2021).** Proceedings of the 42nd ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI '21).
+- [MIT publication record and paper details](https://dspace.mit.edu/entities/publication/86d768ab-558f-4fb1-b92e-9288de643ccb)
+- [ACM DOI](https://doi.org/10.1145/3453483.3454080)
+- [PLDI paper page](https://pldi21.sigplan.org/details/pldi-2021-papers/55/DreamCoder-Bootstrapping-Inductive-Program-Synthesis-with-Wake-Sleep-Library-Learnin)
 
-- Paper: https://doi.org/10.1145/3453483.3454080
-- Open PDF: https://people.csail.mit.edu/asolar/papers/EllisWNSMHCST21.pdf
+**Why it matters:** DreamCoder builds a library of reusable program parts from solved problems and uses the library to help solve similar problems. This is one of the closest comparisons to NEXORA's proposed capability library.
 
-**Why it matters:** DreamCoder learns a library of reusable program components from solved synthesis tasks and uses that library to help solve later tasks. This is one of the most important comparisons for NEXORA's proposed capability library and abstraction-learning loop.
+**Question for NEXORA:** What would CCI add beyond learning reusable programs and improving the search process?
 
-**Question for NEXORA:** What does CCI add beyond learned program libraries, wake-sleep abstraction learning, and learned search guidance?
+## 2. Learning rules from examples
 
-### 1.2 Algorithms for Learning to Induce Programs
-
-**Kevin Ellis (2020).** PhD thesis, Massachusetts Institute of Technology.
-
-- MIT repository record: https://dspace.mit.edu/entities/publication/2333caad-db1b-4516-8080-94bf5bb7b9ff
-
-**Why it matters:** Examines algorithms for inducing programs, including the challenges of search over large program spaces and the role of learned inductive biases.
-
-**Question for NEXORA:** How should a capability constructor restrict its search space while still discovering useful procedures?
-
-### 1.3 Neurosymbolic Program Synthesis
-
-**Swarat Chaudhuri (2025).** Survey chapter on neurosymbolic program synthesis.
-
-- Survey PDF: https://www.cs.utexas.edu/~swarat/pubs/ns-handbook-2025.pdf
-
-**Why it matters:** Surveys the intersection of neural learning and symbolic program synthesis, including how programs can be learned while satisfying constraints.
-
-**Question for NEXORA:** Which components should be symbolic, learned, or hybrid, and how can the boundaries be evaluated?
-
-## 2. Inductive logic programming
-
-### 2.1 Inductive Logic Programming at 30
-
+### Inductive Logic Programming at 30
 **Andrew Cropper, Sebastijan Dumančić, Richard Evans, and Stephen H. Muggleton (2022).** *Machine Learning*, 111, 147–172.
 
-- Paper: https://doi.org/10.1007/s10994-021-06089-1
-- Open article: https://link.springer.com/article/10.1007/s10994-021-06089-1
+- [Springer article](https://doi.org/10.1007/s10994-021-06089-1)
+- [Journal of Artificial Intelligence Research introduction to ILP](https://doi.org/10.1613/jair.1.13507)
 
-**Why it matters:** Reviews the field of learning logical programs from examples and background knowledge, including predicate invention, recursive program learning, and meta-level search.
+**Why it matters:** Inductive logic programming studies how a system can learn logical rules from examples and background knowledge. That is relevant to the idea of creating reusable methods instead of only saving answers.
 
-**Question for NEXORA:** How does a capability differ from a learned logic program, and when is that distinction useful?
+**Question for NEXORA:** How should a capability differ from a learned logic program, and does that difference make the system more useful?
 
-### 2.2 Learning Logic Programs by Combining Programs
+## 3. Learning how to adapt
 
-**Andrew Cropper and Céline Hocquette (2022).**
-
-- arXiv: https://arxiv.org/abs/2206.01614
-
-**Why it matters:** Studies learning larger logic programs by combining smaller programs. This is relevant to capability composition and the possibility of building complex procedures from reusable parts.
-
-## 3. Meta-learning and adaptation
-
-### 3.1 Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks
-
+### Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks
 **Chelsea Finn, Pieter Abbeel, and Sergey Levine (2017).** Proceedings of the 34th International Conference on Machine Learning, PMLR 70, 1126–1135.
 
-- Paper: https://proceedings.mlr.press/v70/finn17a.html
-- PDF: https://proceedings.mlr.press/v70/finn17a/finn17a.pdf
+- [Proceedings of Machine Learning Research](https://proceedings.mlr.press/v70/finn17a.html)
 
-**Why it matters:** Introduces a method for training models so they can adapt quickly to new tasks using a small number of examples and gradient updates.
+**Why it matters:** This work studies how a model can learn across many tasks so it can adapt to a new task with fewer examples.
 
-**Question for NEXORA:** Can strategy selection or capability construction learn to adapt across task families, and how should that be compared with established meta-learning?
+**Question for NEXORA:** Could a strategy selector learn which problem-solving methods work best for different task types?
 
-## 4. Continual learning and forgetting
+## 4. Learning over time without forgetting
 
-### 4.1 Overcoming Catastrophic Forgetting in Neural Networks
-
+### Overcoming Catastrophic Forgetting in Neural Networks
 **James Kirkpatrick et al. (2017).** *Proceedings of the National Academy of Sciences*, 114(13), 3521–3526.
 
-- Paper: https://doi.org/10.1073/pnas.1611835114
-- Open article: https://pmc.ncbi.nlm.nih.gov/articles/PMC5380101/
+- [PNAS open article](https://doi.org/10.1073/pnas.1611835114)
+- [PubMed record](https://pubmed.ncbi.nlm.nih.gov/28292907/)
 
-**Why it matters:** Studies catastrophic forgetting in neural networks and introduces elastic weight consolidation. NEXORA's capability library is a different proposed representation, but it still faces the broader problem of retaining old competence while learning new things.
+**Why it matters:** The paper studies how a neural network can learn new tasks while keeping useful performance on earlier tasks. NEXORA's capability library would face a related challenge: a new method should not break older ones.
 
-**Question for NEXORA:** Can a growing capability library avoid regressions, conflicting rules, and uncontrolled accumulation?
+**Question for NEXORA:** Can capability updates be accepted without causing too many regressions?
 
-## 5. Formal synthesis and verification
+## 5. Building programs from specifications
 
-### 5.1 A Theory of Formal Synthesis via Inductive Learning
+### A Theory of Formal Synthesis via Inductive Learning
+**Susmit Jha and Sanjit A. Seshia (2017; preprint 2015).** *Acta Informatica*, 54, 693–726.
 
-**Susmit Jha and Sanjit A. Seshia (2015).**
+- [Publisher DOI](https://doi.org/10.1007/s00236-017-0294-5)
+- [arXiv preprint](https://arxiv.org/abs/1505.03953)
 
-- arXiv: https://arxiv.org/abs/1505.03953
+**Why it matters:** This research studies ways to build programs from examples and formal requirements. It also discusses counterexample-guided methods, where a failed example can help improve a candidate program.
 
-**Why it matters:** Develops a theoretical framework for formal inductive synthesis and discusses oracle-guided and counterexample-guided approaches.
+**Question for NEXORA:** How could counterexamples help a system improve a capability without simply memorizing the failed case?
 
-**Question for NEXORA:** How can counterexamples guide capability revision without allowing a candidate to overfit the examples used to generate it?
+## 6. Compression and simpler explanations
 
-### 5.2 An Inductive Synthesis Framework for Verifiable Reinforcement Learning
+### The Minimum Description Length Principle in Coding and Modeling
+**Andrew R. Barron, Jorma Rissanen, and Bin Yu (1998).** *IEEE Transactions on Information Theory*, 44(6), 2743–2760.
 
-**He Zhu, Zikang Xiong, Stephen Magill, and Suresh Jagannathan (2019).**
+- [IEEE publication record](https://doi.org/10.1109/18.720554)
+- [Author-hosted paper PDF](https://www.stat.yale.edu/~arb4/publications_files/TheMinimumDescriptionLengthPrincipleInCodingAndModelingIEEEIT.pdf)
 
-- arXiv: https://arxiv.org/abs/1907.07273
+**Why it matters:** Minimum Description Length looks at the balance between how complicated a model is and how well it explains the data. NEXORA uses this as inspiration for finding shared patterns across methods.
 
-**Why it matters:** Explores how formal verification and synthesis can help enforce properties in learning-enabled systems.
+**Question for NEXORA:** Can the capability library become smaller without becoming less accurate or much slower?
 
-**Question for NEXORA:** Which capability properties can be proven, which can only be tested empirically, and how should uncertainty be reported?
+## 7. Checking that systems follow rules
 
-## 6. Compression and model selection
+### Model Checking, Second Edition
+**Edmund M. Clarke Jr., Orna Grumberg, Daniel Kroening, Doron Peled, and Helmut Veith (2018).** The MIT Press.
 
-### 6.1 Modeling by Shortest Data Description
+- [MIT Press book page](https://mitpress.mit.edu/9780262038836/model-checking/)
 
-**Jorma Rissanen (1978).** *Automatica*, 14(5), 465–471.
+**Why it matters:** Model checking is a way to check whether a system follows a formal description of how it should behave. It is a useful background source for thinking about tests and guarantees.
 
-- Paper: https://doi.org/10.1016/0005-1098(78)90005-5
-- IBM publication record: https://research.ibm.com/publications/modeling-by-shortest-data-description
+**Question for NEXORA:** Which capability properties can be checked with formal methods, and which can only be tested on examples?
 
-**Why it matters:** Foundational work on choosing models using description length. It motivates the idea that a compact representation should account for both the model and the data it explains.
+## How these references should be used
 
-### 6.2 The Minimum Description Length Principle in Coding and Modeling
+When adding a paper to this list, include its title, authors, year, publication venue, and a stable link. Also explain what the paper actually shows and how it connects to NEXORA.
 
-**Andrew R. Barron, Jorma Rissanen, and Bin Yu (1998).** *IEEE Transactions on Information Theory*, 44(6).
+A paper should not be described as support for the whole CCI theory unless it has actually tested that theory. Some sources explain a related method; others show a problem NEXORA will need to solve.
 
-- PDF: https://www.stat.yale.edu/~arb4/publications_files/TheMinimumDescriptionLengthPrincipleInCodingAndModelingIEEEIT.pdf
+## Prior-work reminder
 
-**Why it matters:** Reviews MDL as a principle for data compression and statistical model selection.
+The ideas of reusable procedures, rule learning, program generation, adaptation, verification, and compression already have a long research history. NEXORA should not claim that any one of these ideas is new by itself.
 
-**Question for NEXORA:** Does a capability abstraction genuinely shorten the total description of a library while preserving predictive behavior, or does it merely move complexity into the search and runtime?
-
-## 7. How to use this bibliography
-
-For each new paper added to this list, record:
-
-- Full title, authors, year, and venue.
-- DOI or stable publisher/university/arXiv URL.
-- The paper's actual contribution.
-- The part of NEXORA it informs.
-- The closest similarity to the CCI proposal.
-- A concrete difference that remains to be tested.
-- Any limitations or contradictory findings.
-
-Prefer peer-reviewed conference and journal papers, university repositories, and original author publications. Preprints can be useful, but label them as preprints. A citation is a route to evidence, not a substitute for reading it.
-
-## 8. Important prior-art note
-
-Several ingredients proposed for CCI already exist in established research. DreamCoder, in particular, already combines program synthesis with the discovery and reuse of abstractions. Inductive logic programming learns rules from examples; meta-learning studies adaptation across tasks; MDL studies compact explanatory models; and formal synthesis uses specifications and counterexamples to guide candidate construction.
-
-Therefore, NEXORA should not claim that reusable procedures, self-improvement, abstraction learning, or verification are individually new. The research challenge is to define a precise architecture and show, through controlled experiments, whether its particular combination provides a measurable advantage over the closest existing systems.
+The important question is whether the specific CCI design can combine them in a way that produces a measurable benefit over the closest existing systems.

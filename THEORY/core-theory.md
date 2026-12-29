@@ -1,247 +1,260 @@
+<p align="center"><img src="https://raw.githubusercontent.com/Clearcut-Labs/.github/main/profile/assets/clearcut-avatar.svg" alt="Official Clearcut Labs mark" width="64"><br><sub>CLEARCUT LABS · NEXORA RESEARCH</sub></p>
+
 # Core Theory: Capability-Constructive Intelligence
 
-**Status:** Proposed theory. Not an established field, validated algorithm, or implemented AI system.
+**Status:** Proposed theory. This is a research framework, not an established field, tested algorithm, or working AI system.
 
-## 1. Research question
+## 1. The main question
 
-Capability-Constructive Intelligence (CCI) is a proposed framework for investigating whether an AI system can improve its problem-solving ability by constructing, verifying, organizing, and reusing structured reasoning capabilities.
+Capability-Constructive Intelligence (CCI) is a proposed way of thinking about how an AI system could learn and improve.
 
-The proposal is motivated by ideas in symbolic AI, program synthesis, inductive logic programming, meta-learning, continual learning, formal verification, and minimum description length. It does not claim those ideas as inventions of NEXORA.
+The idea is to make reusable problem-solving methods an important part of the system. Instead of only storing an answer or relying on a fixed set of methods, the system would try to build a new method when it needs one, test it, and reuse it if it works.
 
-The central question is:
+The main research question is:
 
-> Can a system learn reusable procedures for classes of problems, verify that those procedures generalize, and compose them into more capable methods under measurable resource constraints?
+> Can an AI system build reusable methods for groups of problems, test whether those methods work on new examples, and combine them to solve harder tasks?
 
-## 2. Definitions
+CCI is connected to existing work in symbolic AI, program synthesis, inductive logic programming, meta-learning, continual learning, formal verification, and information compression. The theory does not claim to have invented these fields. It needs to be compared carefully with them.
 
-### 2.1 Task
+## 2. What is a capability?
 
-A task (T) is a structured objective with input information, constraints, and an evaluation criterion. A task may be represented as:
+A capability is a method that can be used on more than one task. It is more than a saved answer.
 
-[
-T = (X, Y, mathcal{C}, mathcal{E})
-]
+A capability could be described as:
 
-where (X) is the input space, (Y) is the expected output space, (mathcal{C}) is the set of constraints, and (mathcal{E}) is the evaluation procedure.
+\[
+c = (I,O,P,Q,\Pi,D,\Sigma,T,\rho,v)
+\]
 
-### 2.2 Capability
+Where:
 
-A capability (c) is a reusable procedure with an explicit scope and evidence record:
+- \(I\): the inputs it needs.
+- \(O\): the outputs it should produce.
+- \(P\): conditions that must be true before it runs.
+- \(Q\): conditions expected to be true after it runs.
+- \(\Pi\): the steps, rules, or program that make it work.
+- \(D\): other capabilities it depends on.
+- \(\Sigma\): the tasks it is designed to handle.
+- \(T\): tests and evidence.
+- \(\rho\): where the method came from.
+- \(v\): its version.
 
-[
-c = (I,O,P,Q,Pi,D,Sigma,mathcal{T},ho,v)
-]
+The exact format is still open. The important point is that the method should have a clear purpose, limits, and record of how it was checked.
 
-- (I,O): input and output specifications.
-- (P,Q): preconditions and postconditions.
-- (Pi): procedure, rule set, or program.
-- (D): dependencies on other capabilities.
-- (Sigma): declared scope and assumptions.
-- (mathcal{T}): tests, counterexamples, and validation evidence.
-- (ho): provenance.
-- (v): version identifier.
+## 3. The system's state
 
-A capability is not a memorized answer. It is a method that can be invoked on new inputs within a declared scope.
+A CCI system would need to keep track of more than its list of capabilities. It would also need to know how those capabilities connect, what tests they passed, what resources are available, and what it has learned from earlier tasks.
 
-### 2.3 System state
+One possible way to describe the system at time \(t\) is:
 
-At time (t), define the system state:
+\[
+C_t = (K_t,O_t,G_t,V_t,B_t,H_t)
+\]
 
-[
-C_t = (K_t,O_t,G_t,V_t,B_t,E_t)
-]
+- \(K_t\): the capability library.
+- \(O_t\): the basic operations the system can use.
+- \(G_t\): the links between capabilities.
+- \(V_t\): test rules and results.
+- \(B_t\): available resources, such as memory and computing time.
+- \(H_t\): the system's task and learning history.
 
-where (K_t) is the capability store, (O_t) the primitive operation set, (G_t) the dependency/composition graph, (V_t) the verification policy and evidence, (B_t) the resource budget, and (E_t) the task and experience history.
+The \(t\) means the state at a particular point in time.
 
-## 3. Strategy selection
+## 4. Choosing a strategy
 
-For task (T), the system constructs a bounded candidate strategy set (mathcal{S}(T,C_t)). It chooses:
+When a new task arrives, the system could compare different ways of solving it. It might reuse a capability, combine a few capabilities, search for a solution, or try to build a new method.
 
-[
-S^* = argmax_{S in mathcal{S}(T,C_t)}
-U(S mid T,C_t,B_t)
-]
+A simple strategy-selection equation is:
 
-A candidate utility model could be:
+\[
+S^* = \arg\max_{S \in \mathcal{S}(T,C_t)} U(S \mid T,C_t,B_t)
+\]
 
-[
+Here, \(T\) is the task, \(C_t\) is the current system state, \(B_t\) is the resource budget, and \(U\) is a score estimating how useful a strategy might be.
+
+One possible score is:
+
+\[
 U(S) =
-w_1 hat{p}_{mathrm{success}}(S)
-+ w_2 hat{g}(S)
-+ w_3 hat{r}(S)
-- w_4 c_{mathrm{compute}}(S)
-- w_5 c_{mathrm{memory}}(S)
-- w_6 c_{mathrm{risk}}(S)
-]
+w_1P_{\mathrm{success}}(S)
++w_2G(S)
++w_3R(S)
+-w_4C_{\mathrm{compute}}(S)
+-w_5C_{\mathrm{memory}}(S)
+-w_6C_{\mathrm{risk}}(S)
+\]
 
-The terms estimate success probability, generalization, reuse value, compute cost, memory cost, and risk. The weights and estimates must be calibrated using measured outcomes. Self-reported confidence is not evidence of correctness.
+The parts of this equation represent:
+- The estimated chance that the strategy will work.
+- Whether it may work on related problems.
+- Whether the method could be useful again later.
+- How much computing power and memory it needs.
+- Any risks or limits connected to using it.
 
-Possible strategies include deduction, induction, abduction, decomposition, constraint solving, search, synthesis, and composition. A real implementation must specify which strategies exist, how candidates are generated, and how the search is bounded.
+The \(w\) values are weights that decide how important each part is. They would need to be tested and adjusted. A system saying it is confident does not prove that it is correct.
 
-## 4. Capability construction
+## 5. Building a new capability
 
-When existing capabilities do not adequately solve a task, the system may generate candidate procedures.
+If the current methods do not solve a task, the system could try to build a new one.
 
-Potential candidate-generation methods include:
+There are a few possible ways to do this:
 
-1. **Primitive composition:** combine existing operations under type and interface constraints.
-2. **Rule induction:** infer logical rules from examples and background knowledge.
-3. **Program synthesis:** search a bounded program space for a procedure satisfying examples or specifications.
-4. **Decomposition:** split a task into subtasks and propose a composition of known methods.
-5. **Abstraction discovery:** identify repeated verified structure across multiple procedures.
+### A. Combine existing operations
 
-These methods are established research directions. CCI's proposed contribution is to treat the resulting reusable, evidence-carrying capability as a central object managed across task solving and system updates. Whether that distinction is useful or novel is unproven.
+The system could connect smaller operations to create a longer method. For example, one operation could sort information and another could check whether the result follows a rule.
 
-## 5. Verification and acceptance
+### B. Learn a rule from examples
 
-A candidate must not be accepted solely because it solves the example that produced it.
+The system could look for a pattern in examples and try to express that pattern as a rule. This is related to inductive logic programming.
 
-Let (V(c,mathcal{D})) be the validation outcome for capability (c) on evidence set (mathcal{D}). Define an acceptance predicate:
+### C. Generate a small program
 
-[
-A(c) =
-egin{cases}
-1 & 	ext{if all mandatory validation criteria pass}\
-0 & 	ext{otherwise}
-end{cases}
-]
+The system could search through a limited set of possible programs and look for one that meets a task's requirements. This is related to program synthesis.
 
-The criteria may include:
-- Correctness on the originating task.
-- Performance on held-out variations.
-- Counterexample and boundary-case tests.
-- Regression tests for existing capabilities.
-- Resource constraints.
-- Declared scope and safety constraints.
-- Formal proof obligations where suitable.
+### D. Break the task into smaller parts
 
-Passing finite tests supports only a bounded empirical claim. A universal correctness claim requires an appropriate proof under explicit assumptions.
+The system could split a large problem into smaller problems and try to connect methods that solve each part.
 
-A proposed library update is:
+These are possible building blocks, not new techniques invented by NEXORA. The research needs to find out which combinations are useful and how they should be controlled.
 
-[
-K_{t+1} = K_t cup {c mid A(c)=1}
-]
+## 6. Testing before accepting a capability
 
-A production implementation would need versioned records, rejection history, rollback, dependency invalidation, and independent enforcement of the verification policy.
+A candidate method should not be accepted just because it solved the example that caused the system to create it.
 
-## 6. Composition and dependency structure
+It should be checked on:
+1. The original task.
+2. New examples that were not used to build it.
+3. Cases that might cause it to fail.
+4. Similar tasks where it should also work.
+5. Older tasks, to make sure it has not broken anything.
 
-Represent capabilities as nodes in a directed graph (G_t=(K_t,E_t)), where an edge indicates that one capability depends on another.
+Let \(A(c)\) be the acceptance rule for a candidate capability:
 
-A composite capability can be written:
+\[
+A(c)=
+\begin{cases}
+1 & \text{if every required check passes}\\
+0 & \text{if one or more required checks fail}
+\end{cases}
+\]
 
-[
-c_{mathrm{new}} = c_3 circ c_2 circ c_1
-]
+A simple update to the capability library would be:
 
-Composition is valid only if the output contract of each component is compatible with the next component's input contract, and the combined preconditions and postconditions are satisfied.
+\[
+K_{t+1}=K_t\cup\{c:A(c)=1\}
+\]
 
-The graph also creates risks: a change to one low-level capability may affect many dependents. A system must identify affected nodes and rerun relevant tests before accepting an update.
+This means that only accepted candidates are added to the active library. A real system would also need to store failed attempts, version history, and rollback information.
 
-## 7. Structural abstraction and compression
+Passing a set of tests does not prove that a method works in every possible situation. It only provides evidence for the situations that were tested. A mathematical proof is possible for some kinds of problems, but not all of them.
 
-If multiple procedures share verified structure, the system may propose a reusable abstraction. A minimum-description-length-inspired objective is:
+## 7. Combining capabilities
 
-[
-a^* = argmin_a
-left[L(a)+lambda L(Dmid a)ight]
-]
+A more advanced system could connect smaller capabilities to create a larger one.
 
-where (L(a)) is the description length of the abstraction and (L(Dmid a)) is the description length of the remaining procedures given that abstraction.
+\[
+c_{\mathrm{new}}=c_2\circ c_1
+\]
 
-The objective must be extended in practice to include runtime and verification costs:
+This means that the output of \(c_1\) becomes the input for \(c_2\).
 
-[
-J(a)=L(a)+lambda L(Dmid a)
-+mu C_{mathrm{runtime}}(a)
-+
-u C_{mathrm{verification}}(a)
-]
+The connection only works if the methods are compatible. Their input and output formats must match, and the conditions for each method must be met.
 
-Compression is useful only if the abstraction preserves declared behavior and improves the overall resource/performance trade-off. A smaller representation may be slower, harder to verify, or less accurate.
+The system could store these connections in a graph. Each capability would be a point in the graph, and each connection would show that one capability depends on another.
 
-## 8. Learning the strategy-selection policy
+This could make it easier to reuse methods, but it also creates a risk: changing one basic capability might affect many others. The system would need to know which methods depend on the one being changed and test them again.
 
-The system may learn a policy over strategies:
+## 8. Finding shared patterns and simplifying the library
 
-[
-pi_	heta(Smid T,C_t,B_t)
-]
+If several capabilities use the same steps, the system could try to create one shared method instead of storing the same steps repeatedly.
 
-The policy could be updated using observed outcomes from task families. This resembles meta-learning and adaptive control. It should be trained and evaluated with task-level splits so that test tasks do not leak into policy selection.
+This is related to the Minimum Description Length principle. A simplified version is:
 
-A candidate objective is:
+\[
+a^*=\arg\min_a\left[L(a)+\lambda L(D\mid a)\right]
+\]
 
-[
-	heta^* = argmax_	heta
-mathbb{E}_{Tsim mathcal{P}_{mathrm{train}}}
-left[R(T,pi_	heta)ight]
-]
+Here, \(a\) is a possible shared method, \(L(a)\) is the size of its description, and \(L(D\mid a)\) is the information still needed to describe the original methods after using it. The value \(\lambda\) controls the balance.
 
-Evaluation must use a separate held-out task distribution. This equation defines a possible optimization objective, not a guarantee that the policy will generalize.
+This idea could help reduce repeated information, but a shorter description is not always better. It could make the system slower or harder to test. The full cost of storage, computing time, and verification should be measured.
 
-## 9. Recursive improvement
+## 9. Learning which strategies work best
 
-CCI proposes that a system may eventually construct improvements to parts of its own learning and search process. This should be treated as a later research stage.
+The system might also learn which strategies are useful for different types of tasks.
 
-A candidate update (Delta) is evaluated in isolation:
+For example, it could learn that one type of problem is usually easier to solve with a rule, while another type is better handled by combining smaller methods.
 
-[
-mathrm{Accept}(Delta)=1
-]
+This would be a higher-level learning process. It is related to meta-learning, which studies how systems can learn to adapt to new tasks.
 
-only when it passes a predeclared evaluation suite, regression checks, resource limits, and safety requirements. The active verifier must not be modifiable by the candidate update being evaluated.
+A policy could be represented as:
 
-The update process should be:
-- Isolated from the active system.
-- Versioned and auditable.
-- Reversible.
-- Evaluated on fixed and held-out tasks.
-- Subject to least-privilege permissions.
-- Explicit about data and resource access.
+\[
+\pi_\theta(S\mid T,C_t,B_t)
+\]
 
-Self-improvement means proposing and validating changes, not unrestricted self-rewriting.
+This describes a policy that estimates which strategy to use based on the task, the current system state, and the available resources.
 
-## 10. Local-native extension: CCI-L
+The policy would need to be tested on tasks it was not trained on. Otherwise, it might just memorize the examples used to teach it.
 
-CCI-L adds a deployment constraint: core inference, learning, capability storage, verification, and updates should execute locally.
+## 10. Controlled self-improvement
 
-The system still requires an initial foundation, such as primitive operations, a representation language, training examples, and language/domain knowledge. It cannot learn broad knowledge from no data or prior structure.
+A later version of CCI could try to improve parts of its own method-building process.
 
-A compact language model may be used as an optional local interface for translating natural-language requests into structured tasks. That interface should remain separable from the capability engine.
+For example, it might discover a better way to search for capabilities or a better way to organize them. But a system changing its own design creates risks.
 
-The discussed 8 GB installation target is an engineering objective only. Evaluation must separately measure installation size, persistent data, peak RAM, CPU/GPU utilization, latency, training time, energy, and task performance.
+A safer process would be:
 
-## 11. Testable hypotheses
+1. The system suggests a change.
+2. The change is tested separately from the main system.
+3. It is compared with the previous version.
+4. It is checked for mistakes, regressions, and extra resource use.
+5. It is accepted only if it passes the agreed tests.
+6. The old version remains available in case the change needs to be reversed.
 
-- **H1 — Capability reuse:** validated capabilities improve performance on held-out related tasks compared with solving each task independently.
-- **H2 — Adaptive selection:** a learned strategy selector outperforms a fixed strategy under equivalent resource constraints.
-- **H3 — Controlled updates:** accepted capability updates improve target performance without unacceptable regression on earlier tasks.
-- **H4 — Structural abstraction:** abstraction reduces total representation cost while preserving behavior and acceptable runtime.
-- **H5 — Compositional generalization:** capabilities can be composed to solve held-out combinations not directly present in training.
-- **H6 — Local viability:** the required learning, inference, verification, and persistence can run within a specified local resource budget.
+The system should not be able to remove its own testing rules just to make an update pass.
 
-## 12. Falsifiability and limitations
+## 11. Local-Native CCI-L
 
-The proposal should be revised or rejected if controlled experiments show that capability reuse does not improve held-out performance, adaptive selection offers no advantage, composition fails on unseen combinations, verification cost is prohibitive, or the system only memorizes supplied examples.
+CCI-L is the local-first version of the proposal. The goal is to keep the main reasoning, learning, capability library, testing, and updates on the user's own computer.
 
-Open technical problems include search-space explosion, uncertainty estimation, noisy data, conflicting rules, capability-library bloat, catastrophic forgetting, language grounding, resource-constrained synthesis, and the gap between finite testing and formal guarantees.
+The system would still need a starting point: basic operations, a way to represent tasks, examples or training data, and some language or subject knowledge. It cannot learn everything from nothing.
 
-## 13. Relationship to prior research
+A small language model could be used as an optional local interface to understand written requests. The main capability system could still be separate from that model.
 
-The proposal must be compared directly with:
-- DreamCoder and learned program libraries.
-- Inductive logic programming and predicate invention.
-- Program synthesis and counterexample-guided inductive synthesis.
-- Meta-learning and continual learning.
-- Minimum description length.
-- Formal verification and neuro-symbolic program synthesis.
+An installation goal around 8 GB has been discussed. This is a target, not a result. The project would need to measure installation size, memory, computing power, speed, training time, energy use, and accuracy separately.
 
-See [REFERENCES.md](../REFERENCES.md) for the annotated bibliography. In particular, DreamCoder already demonstrates learning reusable program abstractions from solved tasks. CCI cannot claim novelty for that mechanism alone.
+## 12. Main research questions
 
-## 14. Research status
+The theory leads to several questions:
 
-CCI and CCI-L remain proposed frameworks. NEXORA currently contains research documentation, theory, architecture proposals, a validation plan, and a roadmap. It does not yet contain a functioning AI system, trained model, or benchmark evidence.
+- Can the system create a method that works on new examples, not only the ones it has seen?
+- Can it decide when to reuse an old method and when to build a new one?
+- Can it combine methods to solve a problem it has not seen before?
+- Can it make the library smaller without making the system worse?
+- Can it learn new methods without damaging older ones?
+- Can the full process run locally within a reasonable resource budget?
 
-The next meaningful milestone is a narrow, reproducible prototype that can construct one reusable capability, verify it on held-out tasks, compose it with another capability, and report performance and resource measurements.
+## 13. What could prove the idea is not useful?
+
+The theory should be changed or rejected if experiments show that:
+- Reusing capabilities does not improve results on new tasks.
+- Choosing strategies does not work better than using a fixed strategy.
+- New capabilities fail when the examples change.
+- Combining methods does not help solve new problems.
+- Testing each method costs too much time or computing power.
+- Making the library smaller also makes it much less accurate or slower.
+- The system cannot create useful methods beyond the methods it was already given.
+
+These are important tests. The project should not ignore negative results.
+
+## 14. How this connects to earlier research
+
+Several parts of CCI are already studied in other fields. DreamCoder, for example, learns reusable program parts from solved problems. Inductive logic programming learns rules from examples. Meta-learning studies how systems adapt to new tasks. Formal synthesis studies how programs can be built from specifications and examples.
+
+NEXORA needs to explain exactly what is different about its full design and whether that difference helps. See [References](../REFERENCES.md) for the research papers.
+
+## 15. Current status
+
+CCI and CCI-L are still proposals. The NEXORA repository contains research documents, a possible design, a handbook, and a testing plan. It does not yet contain a working AI system, a trained model, or benchmark results.
+
+The next step is a small experiment: build one reusable method, test it on new examples, combine it with another method, and measure whether the combination helps.
